@@ -7,24 +7,37 @@ Brief note on features that we (have implemented and) will implement to achieve 
 
 # Configuration life-cycle
 
-## Pre-configuration
-When tiles comes  at first to arranged, they come with configuration (JSON) for given view-port (window/container size, media-queries, etc)
-> Consider a feature for wider community that uses DOM (order, element, styles, etc.) instead of ambstract JSON
+## Initial (Pre-)configuration
+When tiles comes  at first to be arranged, they come with configuration (JSON) for given view-port (window/container size, media-queries, etc)
+> Consider a feature for wider community that uses DOM (order, element, styles, etc.) instead of abstract JSON
+> We could use it as default if no JSON provided.
 
 Naturally, configuration is strict and tightly related to the context of container size. (as it works with any regular DOM style)
 
 So the properties for tiles are:
- - priority/order
- - width: in px, in % relative to parent container(or group)
- - height: as above
+ - `priority`/order
+ - `width` in px, in % relative to parent container(or group)
+ - `height` as above
+ - `items` - grouping
+
+Who can deliver it:
+ - DOM ;)
+ - Tiles vendor
+ - and naturally Custom element owner
+
 
 ## Bin-Packing / Masonry
 
-With such setup bin-packing algorithm packs tiles into container(-s) to avoid gaps
+Setup from above is used by bin-packing algorithm packs tiles into container(-s) to avoid gaps
 
-## CSS processing 
+## CSS processing & behavioral configuration
 
-Once tiles are packed, Juicy component uses abstract results to apply W3C CSS styles, to let browser handle the rest.
+Once tiles are packed, Juicy component uses abstract results to apply W3C CSS styles, to let browser handle the rest. 
+
+At this point specific custom elements may use additional **behavioral configuration** to define better, more flexible, responsive behavior for end result. For example, how tiles should behave when container, or content inside changes size, etc.
+
+For the configuration, we could use the same tree as for _initial configuration_ but with more specific properties. (see below)
+
 
 # Advanced CSS rendering features (:sparkles:WHERE THE MAGIC HAPPENS:tophat:)
 To improve responsive experience of end result, we provide different renderers, and rendering properties.
@@ -38,10 +51,11 @@ Properties:
 Grid Layout rendering properties
  - (not sure if needed) height/widhtDynamic - mark tile as able to grow(change size internally)
    consider split to 
-  - heigtMaxContent == minmax(heignt, max-content)
-  - heightMinContent
-   or auto in terms of 
- - expandable - tile should expand according to containers changes
+  - widthMaxContent == minmax(width, max-content)
+  - widthMinContent == minmax(min-content, width)
+   or auto in terms of CSS Grid column width == minmax(min-content, max-content)
+   same for height
+ - expandableWidth/expandableHeight - tile should expand according to containers changes. Which means current size (width/height used for this specific resolution/view-port/container size) would be used as proportional fraction of container size. Then when size change, alignment should behave like desired, with pure CSS setup, without need of re-packing or any JS work.
 
 
 # Adaptive features
