@@ -3,6 +3,7 @@ This helps us to map fixed (`px` and `%`) size into fractions:
 Take for example, a setup with 5 tiles, first with fixed size, two with expandable given in `px`, two in `%`, here is packed result
 
 ![Initial setup](https://raw.github.com/wiki/Juicy/juicy-tile-grid/images/expandables/juicy-tile-grid_expandales_setup.png)
+ > semi expandable %
 
 Here is how juicy-tile-grid renderer translates `px` and `%` into fractions.
 
