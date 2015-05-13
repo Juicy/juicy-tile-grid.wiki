@@ -13,3 +13,5 @@ it divides entire layout into grid
 Here is how it will behave when we stretch container by `300px`
 
 ![Stretched](https://raw.github.com/wiki/Juicy/juicy-tile-grid/images/expandables/juicy-tile-grid_expandales_setup_fractioned_stretched300.png)
+
+And as gaps are fixed size this would be common case
