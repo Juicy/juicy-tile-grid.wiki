@@ -60,3 +60,5 @@ Grid Layout rendering properties
 
 # Adaptive features
 Juicy components serves also for more adaptive approach, as tiles could be re-packed, and re-arranged, on specific breakpoints or events, to different layout, for example to fit much bigger space, or different shape or scale.
+
+We strongly suggest the use of `juicy-tile-grid` as CSS Grid Layout gives richest support natively http://www.w3.org/TR/css-grid-1/#source-independence
