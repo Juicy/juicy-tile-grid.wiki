@@ -1,6 +1,20 @@
-I lean towards re-implementing `*Dynamic` and `*Adaptive` flags, in a way that `*Dynamic` will act more like native `auto` (yet another reason, to rename current `auto` to `pre-calculate`)
+Here is small summary on how `*Flexible`, `*Dynamic`, and `*Adaptive` flags are used to build tracks(rows & columns) for a CSS Grid Layout
+:
+- if track contains gutter, it will always be fixed - that may affect proportions on resize, lock flexibility in border cases, etc. To avoid that, simply create nice layout ;) apply Gestalt principles, common patterns, tight groups, and you will not even notice the problem.
+- `*Flexible` ~ means that item, **and containing track** size will adapt to the grid/container re-size (unless track contains gutter)
+- `*Dynamic` ~ means that item may re-size in run-time, size given is used only for packing, after that tile, and track size are ruled by `min-content, max-content`, **unless track contains gutter, or flex item** (see above)
+- `*Adaptive` ~ means that items size will be used for packing, and after that it will follow track resizes (due to flexible or dynamic sibling)
+- tile does not have any of above, means that it will keep its size no matter what.
 
-Here is summary how it will intersect with existing `*Flexible`:
+---
+Side note
+- `precalculate*` (former `*Auto`) ~ means, that we will try to pre-calculate tile's packing size automatically, so it does not affect run-time behavior. 
+
+By "run-time" we mean here time between one pack to another, you can naturally re-pack in generally speaking run-time, either by calling `.refresh()` or by setting one of `refreshOnMutation`, `refreshOnResize`, `refreshOnAttached` attributes
+
+---
+
+Technically speaking:
 
 - track ∋ gutter ⇒ track size = `packingsize px`
 - tile is flex ⇒ tile size = `100%`
@@ -10,18 +24,6 @@ Here is summary how it will intersect with existing `*Flexible`:
 - tile is dynamic ⇒ tile size = `100%`, [still in doubt about: tile min-size = `packingsize px`, as we will get at least min-content from track size]
 - track ∋ dynamic tile & track ∌ gutter ⇒ track size = `auto = minmax(min-content, max content)`
 - tile is adaptive ⇒ tile size = `100%`, [still in doubt about: tile min-size = `packingsize px`, as we will get at least min-content from track size]
-
-So 
-- if track contains gutter, it will always be fixed - that may affect proportions on resize, lock flexibility in border cases, etc. To avoid that, simply create nice layout ;) apply Gestalt principles, common patterns, tight groups, and you will not even notice the problem.
-- `*Flexible` ~ means that item, **and containing track** size will adapt to the grid/container re-size (unless track contains gutter)
-- `*Dynamic` ~ means that item may re-size in run-time, size given is used only for packing, after that tile, and track size are ruled by `min-content, max-content`, **unless track contains gutter, or flex item** (see above)
-- `*Adaptive` ~ means that items size will be used for packing, and after that it will follow track resizes (due to flexible or dynamic sibling)
-- tile does not have any of above, means that it will keep its size no matter what.
-
----
-
-
-- `*Auto` to be `precalculate*` ~ means, that we will try to pre-calculate packing size automatically.
 
 ---
 ### Related issues:
