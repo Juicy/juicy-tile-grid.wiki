@@ -19,7 +19,7 @@ Technically speaking:
 - track ∋ flex tile & track ∌ gutter ⇒ track size = `minmax(packingsize px, packingsize fr)`
 - tile is fixed (neither flex, dynamic, nor adaptive) ⇒ tile size = `packingsize px`
 - ∀ tiles ∈ track, tile is fixed  ⇒ track size = `packingsize px`
-- tile is dynamic ⇒ tile size = `100%`, [still in doubt about: tile min-size = `packingsize px`, as we will get at least min-content from track size]
+- tile is dynamic ⇒ tile size = `min-content`, [still in doubt about: tile min-size = `packingsize px`, as we will get at least min-content from track size]
 - track ∋ dynamic tile & track ∌ gutter ⇒ track size = `auto = minmax(min-content, max content)`
 - tile is adaptive ⇒ tile size = `100%`, [still in doubt about: tile min-size = `packingsize px`, as we will get at least min-content from track size]
 
